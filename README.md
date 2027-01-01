@@ -30,6 +30,8 @@ scripts/check_library.py   checks trips.js against the folders
 
 Give each new trip its own folder instead of overwriting an old one. Every `[bracketed]` value in the demo is a slot to fill in.
 
+To put the library behind an email sign-in, see [PRIVATE.md](PRIVATE.md).
+
 ## Build one for your trip
 
 ```bash

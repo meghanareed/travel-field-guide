@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#0E2A33">
 <meta name="apple-mobile-web-app-title" content="Trips">
 <title>Travel Field Guide</title>
-<link rel="manifest" href="manifest.webmanifest">
+<link rel="manifest" href="manifest.webmanifest" crossorigin="use-credentials">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
 <style>
@@ -42,7 +42,7 @@ button,.btn{min-height:44px;padding:10px 18px;margin:16px 8px 0 0;font:600 15px 
 
 <h2>New trip</h2>
 <p class="hint">Fill in what you know and leave the rest blank. This writes a prompt for Claude Code, which builds the trip and adds it to the list above.</p>
-<p class="hint"><strong>This site is public.</strong> Leave out confirmation numbers, passport details, home address and full names.</p>
+<p class="hint"><strong>Others may see this.</strong> Leave out confirmation numbers, passport details, home address and full names.</p>
 <form id="form">
   <label>Trip name<input name="name" placeholder="Scotland 2027" required></label>
   <label>Where<input name="where" placeholder="Countries, regions or cities" required></label>
@@ -121,7 +121,7 @@ How to build it:
 5. Add an entry for "${id}" to trips/trips.js, then run: python3 scripts/check_library.py
 6. Validate: node skill/travel-field-guide/scripts/validate.js trips/${id}/index.html
 7. Check opening days, transport and prices against current sources. Mark anything you couldn't confirm, and anything you proposed that I haven't booked.
-8. This repository is public: no confirmation numbers, passport details, home address or full names.
+8. Other people may see this trip: no confirmation numbers, passport details, home address or full names.
 9. Raise the number and date in version.js.
 10. Don't change other trips. Commit and push, then tell me the branch and whether it's live yet.`;
 }
