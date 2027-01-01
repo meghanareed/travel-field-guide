@@ -13,8 +13,20 @@ It's a single `index.html` (no dependencies, no server) with five tabs:
 
 The accent color changes with each leg of the trip (country or region), so travelers can see which leg they're on.
 
-**[`index.html`](index.html)** in this repo is the placeholder demo built from
-[`trip.json`](trip.json). Every `[bracketed]` value is a slot to fill in.
+## Trip library
+
+[`index.html`](index.html) is the home screen: pick a trip, or fill in **New trip** to get a prompt for Claude Code.
+
+```
+index.html           home screen and New trip form
+trips/trips.js       the list of trips shown there
+trips/<id>/          one trip: index.html (+ trip.json)
+trips/europe-2026/   frozen copy of the 2026 app; don't rebuild it
+trips/demo/          placeholder demo built from trips/demo/trip.json
+scripts/check_library.py   checks trips.js against the folders
+```
+
+Give each new trip its own folder instead of overwriting an old one. Every `[bracketed]` value in the demo is a slot to fill in.
 
 ## Build one for your trip
 
@@ -50,7 +62,7 @@ cd skill && zip -r travel-field-guide.zip travel-field-guide
 ## Layout
 
 ```
-index.html, trip.json            placeholder demo (GitHub Pages serves index.html)
+index.html, trips/               trip library (see above)
 skill/travel-field-guide/
   SKILL.md                       how Claude builds/edits a trip app
   assets/template.html           the app engine — trip-agnostic, one DATA slot
@@ -62,7 +74,7 @@ skill/travel-field-guide/
 
 ## Share it with your group
 
-1. Put `index.html` (and your `trip.json`) in a GitHub repo, then go to **Settings → Pages → Deploy from branch `main` / root**.
+1. Commit the library (or one trip's `index.html`) to a GitHub repo, then go to **Settings → Pages → Deploy from branch `main` / root**.
 2. Share `https://<user>.github.io/<repo>/`, ideally as a QR code in the group chat.
 3. Each traveler opens it once and chooses **Add to Home Screen**. After that it works offline.
 
