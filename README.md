@@ -23,6 +23,8 @@ trips/trips.js       the list of trips shown there
 trips/<id>/          one trip: index.html (+ trip.json)
 trips/europe-2026/   frozen copy of the 2026 app; don't rebuild it
 trips/demo/          placeholder demo built from trips/demo/trip.json
+settings.html        app version and update check
+version.js           the version number; raise it with every published change
 scripts/check_library.py   checks trips.js against the folders
 ```
 

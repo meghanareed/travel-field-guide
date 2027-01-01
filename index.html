@@ -34,7 +34,7 @@ button,.btn{min-height:44px;padding:10px 18px;margin:16px 8px 0 0;font:600 15px 
 </style>
 </head>
 <body>
-<header><div><h1>Travel Field Guide</h1>Pick a trip, or start a new one.</div></header>
+<header><div><a href="settings.html" aria-label="Settings" style="float:right;color:inherit;text-decoration:none;font-size:26px;padding:0 0 10px 14px">⚙︎</a><h1>Travel Field Guide</h1>Pick a trip, or start a new one.</div></header>
 <main>
 <h2>Your trips</h2>
 <div id="list"></div>
@@ -122,7 +122,8 @@ How to build it:
 6. Validate: node skill/travel-field-guide/scripts/validate.js trips/${id}/index.html
 7. Check opening days, transport and prices against current sources. Mark anything you couldn't confirm, and anything you proposed that I haven't booked.
 8. This repository is public: no confirmation numbers, passport details, home address or full names.
-9. Don't change other trips. Commit and push, then tell me the branch and whether it's live yet.`;
+9. Raise the number and date in version.js.
+10. Don't change other trips. Commit and push, then tell me the branch and whether it's live yet.`;
 }
 
 form.addEventListener("submit", e => {
@@ -157,7 +158,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     await navigator.serviceWorker.ready;
     if (!navigator.serviceWorker.controller)
       await new Promise(r => navigator.serviceWorker.addEventListener("controllerchange", r, {once:true}));
-    const urls = ["./", "trips/trips.js", "manifest.webmanifest", "icons/icon-192.png", ...TRIPS.map(t => `trips/${encodeURIComponent(t.id)}/index.html`)];
+    const urls = ["./", "trips/trips.js", "manifest.webmanifest", "settings.html", "version.js", "icons/icon-192.png", ...TRIPS.map(t => `trips/${encodeURIComponent(t.id)}/index.html`)];
     const got = await Promise.all(urls.map(u => fetch(u).then(r => r.ok)));
     if (got.every(Boolean)) $("#offline").textContent = "✓ All trips are saved for offline use.";
   }).catch(() => {});

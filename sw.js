@@ -11,7 +11,7 @@ self.addEventListener("activate", e => e.waitUntil(
 
 self.addEventListener("fetch", e => {
   const req = e.request;
-  if (req.method !== "GET" || new URL(req.url).origin !== location.origin) return;
+  if (req.method !== "GET" || req.cache === "no-store" || new URL(req.url).origin !== location.origin) return;
   const fresh = fetch(req).then(async res => {
     if (res.ok) await (await caches.open(CACHE)).put(req, res.clone());
     return res;
